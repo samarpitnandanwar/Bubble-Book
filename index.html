@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BubbleBooks - Digital Haven</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #0f2027;
+            background: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Bubble background */
+        .bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: rise 10s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-120vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Category Buttons */
+        .categories {
+            text-align: center;
+            margin: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .categories button {
+            margin: 10px;
+            padding: 10px 20px;
+            background: #1c92d2;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .categories button:hover {
+            transform: scale(1.1);
+            background: #56ccf2;
+        }
+
+        /* Search bar */
+        .search-bar {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .search-bar input {
+            padding: 10px;
+            width: 60%;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        /* Books Section */
+        .books {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .book {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin: 15px;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .book:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .book h3 {
+            margin: 10px 0;
+        }
+
+        .book button {
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #00c6ff;
+            border: none;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .book button:hover {
+            background: #0072ff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bubbles"></div>
+
+    <header>📚 BubbleBooks</header>
+
+    <!-- Categories -->
+    <div class="categories">
+        <button onclick="filterBooks('all')">All</button>
+        <button onclick="filterBooks('fiction')">Fiction</button>
+        <button onclick="filterBooks('nonfiction')">Non-Fiction</button>
+        <button onclick="filterBooks('comics')">Comics</button>
+    </div>
+
+    <!-- Search -->
+    <div class="search-bar">
+        <input type="text" id="search" placeholder="Search for books..." onkeyup="searchBooks()">
+    </div>
+
+    <!-- Books -->
+    <div class="books" id="books">
+        <div class="book" data-category="fiction">
+            <h3>Fiction Book 1</h3>
+            <p>Exciting story!</p>
+            <button onclick="buyNow('https://checkout.gowik.com/pay/fiction1')">Buy Now</button>
+        </div>
+        <div class="book" data-category="fiction">
+            <h3>Fiction Book 2</h3>
+            <p>Mystery novel</p>
+            <button onclick="buyNow('https://checkout.gowik.com/pay/fiction2')">Buy Now</button>
+        </div>
+        <div class="book" data-category="nonfiction">
+            <h3>Non-Fiction Book 1</h3>
+            <p>Learn & grow</p>
+            <button onclick="buyNow('https://checkout.gowik.com/pay/nonfiction1')">Buy Now</button>
+        </div>
+        <div class="book" data-category="comics">
+            <h3>Comics Book 1</h3>
+            <p>Fun & humor</p>
+            <button onclick="buyNow('https://checkout.gowik.com/pay/comics1')">Buy Now</button>
+        </div>
+    </div>
+
+    <script>
+        // Floating bubbles
+        const bubblesContainer = document.querySelector('.bubbles');
+        for (let i = 0; i < 20; i++) {
+            const bubble = document.createElement('div');
+            const size = Math.random() * 40 + 10;
+            bubble.classList.add('bubble');
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${Math.random() * 100}%`;
+            bubble.style.animationDuration = `${5 + Math.random() * 5}s`;
+            bubblesContainer.appendChild(bubble);
+        }
+
+        // Filter books
+        function filterBooks(category) {
+            const books = document.querySelectorAll('.book');
+            books.forEach(book => {
+                if (category === 'all' || book.dataset.category === category) {
+                    book.style.display = 'block';
+                } else {
+                    book.style.display = 'none';
+                }
+            });
+        }
+
+        // Search books
+        function searchBooks() {
+                const query = document.getElementById('search').value.toLowerCase().trim();
+                const books = document.querySelectorAll('.book');
+
+                books.forEach(book => {
+                    const title = book.querySelector('h3').textContent.toLowerCase();
+                    const desc = book.querySelector('p').textContent.toLowerCase();
+
+                    if (title.includes(query) || desc.includes(query)) {
+                        book.style.display = 'block';
+                    } else {
+                        book.style.display = 'none';
+                    }
+                });
+            }
+
+        // Buy Now (redirect to GoWik checkout)
+        function buyNow(link) {
+            window.location.href = link;
+        }
+    </script>
+</body>
+
+</html>
